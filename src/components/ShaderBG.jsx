@@ -52,10 +52,10 @@ const frag = /* glsl */ `
     float n1 = snoise(q + snoise(q * 1.25 + uTime * 0.04) * 0.95 + ripple * 0.7);
     float n2 = snoise(q * 1.9 - uTime * 0.03 + ripple * 1.4);
 
-    vec3 cream = vec3(0.953, 0.937, 0.906);
-    vec3 peach = vec3(1.000, 0.790, 0.680);
-    vec3 sky   = vec3(0.760, 0.820, 1.000);
-    vec3 lime  = vec3(0.860, 0.950, 0.680);
+    vec3 cream = vec3(0.027, 0.035, 0.031);
+    vec3 peach = vec3(0.020, 0.200, 0.110);
+    vec3 sky   = vec3(0.020, 0.140, 0.140);
+    vec3 lime  = vec3(0.130, 0.480, 0.220);
 
     vec3 col = cream;
     col = mix(col, peach, smoothstep(-0.25, 0.9, n1) * 0.55);
@@ -66,7 +66,7 @@ const frag = /* glsl */ `
     float f = (n1 * 0.5 + 0.5) * 11.0;
     float w = fwidth(f);
     float line = 1.0 - smoothstep(0.0, w * 1.4, abs(fract(f) - 0.5) - 0.5 + w * 1.4);
-    col = mix(col, vec3(0.08, 0.075, 0.06), line * 0.10);
+    col = mix(col, vec3(0.13, 0.88, 0.48), line * 0.16);
 
     // paper grain
     col += (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.035;

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from '../lib/scroll'
 import { Words, SectionLabel } from './ui'
 import { stats } from '../data'
-import portrait from '../assets/hero-profile.jpg'
+import portrait from '../assets/hero-profile.png'
 
 export default function About() {
   const root = useRef(null)
