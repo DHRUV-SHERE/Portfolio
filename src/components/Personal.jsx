@@ -22,6 +22,7 @@ function List({ title, note, items }) {
             <div className="prow__body">
               <div className="prow__content">
                 <p>{p.blurb}</p>
+                {p.points && <ul className="points">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>}
                 <ul className="tags">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
                 <div className="prow__links">
                   {p.links.map((l) => (

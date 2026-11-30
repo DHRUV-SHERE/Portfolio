@@ -85,6 +85,7 @@ export default function Work() {
               </div>
               <h3 className="wcard__title">{p.title}</h3>
               <p className="wcard__blurb">{p.blurb}</p>
+              {p.points && <ul className="points">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>}
               <ArchDiagram flow={p.flow} />
               <ul className="tags">
                 {p.stack.map((s) => <li key={s}>{s}</li>)}
